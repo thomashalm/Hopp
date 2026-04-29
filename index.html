@@ -3907,6 +3907,24 @@
     transform: scale(0.97);
   }
 
+  .info-reset-btn {
+    margin-top: 8px;
+    width: 100%;
+    background: #FF6B6B;
+    color: white;
+    border: none;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .info-reset-btn:active {
+    transform: scale(0.97);
+  }
+
   .home-buttons-row {
     display: flex;
     gap: 16px;
@@ -8261,6 +8279,14 @@
     document.getElementById('info-overlay').classList.add('active');
   }
 
+  function resetAllData() {
+    const answer = prompt('Skriv JA for å slette alle klistremerker og fremgang. Dette kan ikke angres.');
+    if (answer === 'JA') {
+      localStorage.clear();
+      location.reload();
+    }
+  }
+
   function closeInfo() {
     document.getElementById('info-overlay').classList.remove('active');
     localStorage.setItem('hopp_seenInfo', '1');
@@ -12491,6 +12517,12 @@
         <li>Inkognito-modus fungerer ikke (mister fremgang).</li>
         <li>Ingen tale, ingen lyder utover effekter, ingen reklame, ingen internett-tilkobling.</li>
       </ul>
+    </div>
+
+    <div class="info-section">
+      <h3>Start på nytt</h3>
+      <p class="info-note">Sletter alle klistremerker, fremgang og innstillinger. Kan ikke angres.</p>
+      <button class="info-reset-btn" onclick="resetAllData()">🔄 Slett all data og start på nytt</button>
     </div>
 
     <button class="info-done-btn" onclick="closeInfo()">Lukk</button>
