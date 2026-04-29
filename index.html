@@ -4409,37 +4409,37 @@
   <button class="focus-btn" onclick="showScreen('focus-picker')" aria-label="Velg fokus-bokstav">
     <span id="focus-btn-content">Aa</span>
   </button>
-  <div class="home-mascot" id="home-mascot" onclick="bunnySpeak()">🐰</div>
+  <div class="home-mascot" id="home-mascot" onclick="bunnySpeak()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();bunnySpeak();}" role="button" tabindex="0" aria-label="Snakk med Hopp">🐰</div>
   <div class="home-name">Hopp!</div>
   <div class="home-buttons-row">
-    <button class="home-pill" onclick="goToAlbum()">
+    <button class="home-pill" onclick="goToAlbum()" aria-label="Album med klistremerker">
       <span class="pill-icon">📔</span>
       <span class="pill-text" id="home-count">0</span>
     </button>
   </div>
   <div class="menu-grid">
-    <button class="menu-btn alphabet" onclick="startMode('spell')">
+    <button class="menu-btn alphabet" onclick="startMode('spell')" aria-label="Stav ordet">
       <div class="menu-icon">🐺</div>
     </button>
-    <button class="menu-btn letters" onclick="startMode('sentence')">
+    <button class="menu-btn letters" onclick="startMode('sentence')" aria-label="Forstå setningen">
       <div class="menu-icon">💬</div>
     </button>
-    <button class="menu-btn plus" onclick="startMode('plus')">
+    <button class="menu-btn plus" onclick="startMode('plus')" aria-label="Pluss-oppgaver">
       <div class="menu-icon">➕</div>
     </button>
-    <button class="menu-btn minus" onclick="startMode('minus')">
+    <button class="menu-btn minus" onclick="startMode('minus')" aria-label="Minus-oppgaver">
       <div class="menu-icon">➖</div>
     </button>
-    <button class="menu-btn pop" onclick="startMode('adventure')">
+    <button class="menu-btn pop" onclick="startMode('adventure')" aria-label="Eventyr">
       <div class="menu-icon">🗺️</div>
     </button>
-    <button class="menu-btn clock" onclick="startMode('clock')">
+    <button class="menu-btn clock" onclick="startMode('clock')" aria-label="Klokken">
       <div class="menu-icon">🕐</div>
     </button>
-    <button class="menu-btn read" onclick="startMode('read')">
+    <button class="menu-btn read" onclick="startMode('read')" aria-label="Se og les">
       <div class="menu-icon">👀</div>
     </button>
-    <button class="menu-btn color" onclick="openColoring()">
+    <button class="menu-btn color" onclick="openColoring()" aria-label="Fargelegg">
       <div class="menu-icon">🎨</div>
     </button>
   </div>
