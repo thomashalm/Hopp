@@ -50,11 +50,14 @@ def main():
     matches = list(ENTRY_RE.finditer(src))
 
     if not matches:
-        if "data:image/" not in src:
+        # Sjekk om ekte base64-strenger finnes (ikke kommentar-eksempler).
+        # Ekte: 'data:image/<ext>;base64,<lange b64-tegn>' i en JS-streng.
+        real_data = re.search(r"'data:image/[a-z]+;base64,[A-Za-z0-9+/=]{20,}'", src)
+        if not real_data:
             print("Ingen inline base64-bilder funnet. Allerede konvertert.")
             return 0
         sys.exit(
-            "FEIL: 'data:image/' finnes i HTML, men ingen entries matchet regex.\n"
+            "FEIL: ekte base64-strenger finnes i HTML, men ingen entries matchet regex.\n"
             "Skriptet trenger oppdatering for ny struktur."
         )
 
